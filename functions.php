@@ -1,6 +1,6 @@
 <?php
 require_once get_theme_file_path('/inc/save-field.php');
-// ショップ関連のファイルを読み込む
+// ショップ関連のファイルを読み込む。
 require_once get_theme_file_path('/inc/content/shop/meta-boxes.php');
 require_once get_theme_file_path('/inc/content/shop/fields.php');
 require_once get_theme_file_path('/inc/content/shop/save.php');
