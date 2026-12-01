@@ -656,6 +656,29 @@ function mytheme_shop_permalink($post_link, $post) {
 }
 add_filter('post_type_link', 'mytheme_shop_permalink', 10, 2);
 
+/**
+ * ショップID重複エラーを表示
+ */
+function mytheme_shop_url_id_admin_notice() {
+
+    $transient_key = 'mytheme_shop_url_id_error_' . get_current_user_id();
+
+    $message = get_transient($transient_key);
+
+    if (!$message) {
+        return;
+    }
+
+    delete_transient($transient_key);
+
+    ?>
+    <div class="notice notice-error is-dismissible">
+        <p><?php echo esc_html($message); ?></p>
+    </div>
+    <?php
+}
+add_action('admin_notices', 'mytheme_shop_url_id_admin_notice');
+
 function mytheme_shop_year_query_vars($vars) {
     $vars[] = 'shop_year';
     return $vars;

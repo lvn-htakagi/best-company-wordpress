@@ -5,6 +5,7 @@
  * ショップ編集画面に入力されたデータを保存する。
  *
  * 登録する項目
+ * - URL ID
  * - 名前
  * - 代表者名
  * - 略歴
@@ -69,6 +70,34 @@ function mytheme_save_post_name($post_id) {
         return;
     }
 
+    $post_name = isset($_POST['shop_url_id'])
+        ? sanitize_text_field(wp_unslash($_POST['shop_url_id'])) : '';
+
+    // 空欄なら投稿IDを使用
+    if ($post_name === '') {
+        $post_name = (string) $post_id;
+    }
+
+    // 既存のIDを取得する
+    $existing_shops = get_posts([
+        'post_type'      => 'shop',
+        'post_status'    => 'any',
+        'name'           => $post_name,
+        'post__not_in'   => [$post_id],
+        'numberposts'    => 1,
+        'fields'         => 'ids',
+    ]);
+
+    // 重複していたら保存しない
+    if (!empty($existing_shops)) {
+        set_transient(
+            'mytheme_shop_url_id_error_' . get_current_user_id(),
+            'このIDはすでに使用されています。',
+            30
+        );
+        return;
+    }
+
     // 数字のみ受け付ける
     if (
         !isset($_POST['shop_url_id']) ||
@@ -76,8 +105,6 @@ function mytheme_save_post_name($post_id) {
     ) {
         return;
     }
-
-    $post_name = sanitize_text_field($_POST['shop_url_id']);
 
     // URL末尾を更新
     if (get_post_field('post_name', $post_id) !== $post_name) {
