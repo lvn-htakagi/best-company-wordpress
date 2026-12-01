@@ -3,10 +3,30 @@
 .env.*
 !.env.example
 
+# WordPress コア（テーマのみを管理）
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/.htaccess
+/index.php
+/license.txt
+/readme.html
+/xmlrpc.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-cron.php
+/wp-load.php
+/wp-links-opml.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+
 # WordPress のアップロード・キャッシュ
 /wp-content/uploads/
 /wp-content/cache/
 /wp-content/upgrade/
+/wp-content/plugins/
 
 # ログ
 *.log
